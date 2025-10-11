@@ -1,0 +1,41 @@
+\documentclass[12pt]{book}
+\usepackage{amsfonts}
+\usepackage{amsmath}      % Para \numberwithin
+\usepackage{amsthm} 
+\usepackage{hyperref}
+\usepackage{url}
+\theoremstyle{plain}
+\numberwithin{equation}{section} %change this to make globally numbered equations
+\newtheorem{thm}{Theorem}[section]%remove [section] to make globally numbered environments
+\usepackage[spanish]{babel}
+\newtheorem{theorem}[thm]{Teorema}
+\newtheorem{lemma}[thm]{Lema}
+\newtheorem{example}[thm]{Ejemplo}
+\newtheorem{definition}[thm]{Definición}
+\newtheorem{proposition}[thm]{Proposición}
+\newtheorem{corollary}[thm]{Corolario}
+\newcommand{\Prob}{\mathbb{P}}
+
+\begin{document}
+
+\frontmatter
+\author{Sebastián Rodríguez Labastida}
+\title{Probabilidad Aplicada de Finanzas}
+\date{\today}
+\maketitle
+\tableofcontents
+
+\mainmatter
+\chapter{Modelos Discretos}
+\section{Preludio de Probabilidad}
+
+Para esta sección y el resto del documento, la terna $(\Omega, \mathcal{A}, \Prob)$ es un espacio de probabilidad.
+
+\begin{definition}
+Sean $A, E \in \mathcal{A}$, definimos la probabilidad de $A$ bajo la medida $\Prob$ como
+\begin{align*}
+	\Prob(A \mid E) := \frac{\Prob(A \cap E)}{\Prob(E)}.
+\end{align*}
+\end{definition}
+
+\end{document}
