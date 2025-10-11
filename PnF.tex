@@ -3,6 +3,7 @@
 \usepackage{amsmath}      % Para \numberwithin
 \usepackage{amsthm} 
 \usepackage{hyperref}
+\usepackage{boondox-cal}
 \usepackage{url}
 \theoremstyle{plain}
 \numberwithin{equation}{section} %change this to make globally numbered equations
@@ -29,7 +30,7 @@
 \chapter{Modelos Discretos}
 \section{Preludio de Probabilidad}
 
-Para esta sección y el resto del documento, la terna $(\Omega, \mathcal{A}, \Prob)$ es un espacio de probabilidad.
+Para esta sección y el resto del documento, la terna $(\Omega, \mathcal{A}, \Prob)$ es un espacio de probabilidad. Además, dado que trabajaremos con modelos discretos, asumiremos que $| \ \Omega \ | <\infty$.
 
 \begin{definition}
 Sean $A, E \in \mathcal{A}$, definimos la probabilidad de $A$ bajo la medida $\Prob$ como
@@ -38,4 +39,46 @@ Sean $A, E \in \mathcal{A}$, definimos la probabilidad de $A$ bajo la medida $\P
 \end{align*}
 \end{definition}
 
+\begin{definition}
+Para cada $A \in \mathcal{A}$ definimos la función
+\begin{align*}
+\Prob_A (E) &:= \Prob(E | A),
+\end{align*}
+para cada $E \in \mathcal{A}$.
+\end{definition}
+\begin{proposition}
+$\Prob_A $ es una medida de probabilidad.
+\end{proposition}
+\subsection*{Particiones y Probabilidad}
+\begin{defintion}
+Una colección fielmente indizada de subconjuntos de $\Omega$, donde $(B_i)_{i\leq n}$, es una partición de $\Omega$ si
+\begin{enumerate}
+	\item $\bigcup_{i\leq n} B_i \ = \ \Omega$;
+	\item $B_i \cap B_j = \emptyset$ si y sólo si $i \neq j$.
+	\item $B_i \neq \emptyset$ para toda $i\leq n$.
+\end{enumerate}
+\end{definition}
+\begin{definition}
+Sea $\mathcal{P} = (B_1,\ \ldtos,\ B_n)$ y $\mathcal{Q} = (A_1,\ \ldots, \ A_m)$ particiones de $\Omega$; decimos que $\mathcal{Q}$ es refinamiento de $\mathcal{P}$ si para toda $i\leq n$ existen $j_1,\ \ldots, \ j_k \ \leq m$ tales que
+\begin{align*}
+	B_i & = \bigcup_{\ell = 1}^k A_{j_\ell}.
+\end{align*}
+En este caso escribimos $\mathcal{P} \prec \mathcal{Q}$.
+\end{definition}
+\begin{definition}
+Sean $X$ una variable aleatoria\footnote{Agregar cita} y $\mathcal{P}$ una partición de $\Omega$. Decimos que $X$ es medible repecto a $\mathcal{P}$ si para toda $B\in \mathcal{P}$ se cumple que $X$ es constante en $B$.\\
+Además, definimos la partición inducida por $X$ como
+\begin{align*}
+	\mathcal{P}_X & := \left\{X^{-1}[\{x\}] \ : \ x \in \Omega \right\}.
+\end{align*}
+\end{definition}
+\begin{proposition}
+Sean $X$ una variable aleatoria y $\mathcal{P}$ una partición de $\Omega$. Entonces $X$ es medible respecto a $\mathcal{P}$ si y sólo si $\mathcal{P}_X \prec \mathcal{P}$.
+\end{proposition}
+\begin{proposition}
+Sean $X$ y $Y$ variables aleatorias. Si $Y$ es $\mathcal{P}_X$ medible, entonces existe una función $f : \text{im}(X) \longrightarrow \text{im}(Y)$ tal que 
+\begin{align*}
+	f \circ X & = Y.
+\end{align*}
+\end{proposition}
 \end{document}
