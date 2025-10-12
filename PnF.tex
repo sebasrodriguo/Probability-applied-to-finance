@@ -49,7 +49,7 @@ para cada $E \in \mathcal{A}$.
 \begin{proposition}
 $\Prob_A $ es una medida de probabilidad.
 \end{proposition}
-\subsection*{Particiones y Probabilidad}
+\subsection{Particiones y Probabilidad}
 \begin{defintion}
 Una colección fielmente indizada de subconjuntos de $\Omega$, donde $(B_i)_{i\leq n}$, es una partición de $\Omega$ si
 \begin{enumerate}
@@ -81,4 +81,49 @@ Sean $X$ y $Y$ variables aleatorias. Si $Y$ es $\mathcal{P}_X$ medible, entonces
 	f \circ X & = Y.
 \end{align*}
 \end{proposition}
+
+\begin{definition}[Independencia de eventos]\label{def : IndEv}
+	Sea $\{E_1, \ \ldots, \ E_n\} \subseteq \mathcal{A}$ una familia de subconjuntos de $\mathcal{A}$. Decimos que la familia es independiente si para cualesquiera $j_1, \ \ldots , \ j_k \leq n$ se cumple que
+	\begin{align*}
+	\Prob(E_{j_1}, \ \ldots, \ E_{j_k}) = \prod_{\ell=1}^k \Prob(E_\ell).
+	\end{align*}
+\end{definition}
+Ahora procedemos a generalizar la Definición \ref{def : IndEv} a independencia entre familiar de conjuntos.
+\begin{definition}[Independencia de colecciones]\label{def : IndCol}
+Sean $\mathcal{C}_1, \ \ldots , \ \mathcal{C}_k$ familias de subconjuntos de $\Omega$. Decimos que la familia $\left(\mathcal{C}_\ell \right)_{\ell = 1}^k$ es independiente si cualquier familia $\{E_i \ :\ i\leq n \ \text{, y } \ E_i \in \mathcal{C}_i \}$ es independiente (Definición \ref{def : IndEv}).\\
+De manera similar, decimos que las variables aleatorias $X_1, \ \ldots, \ X_k$ son independientes si $\mathcal{P}_{X_1}, \ \ldots, \ \mathcal{P}_{X_k}$ son colecciones independientes. Equivalentemente, si se satisface que
+\begin{align*}
+	\Prob(X_1=x_1, \ \ldots, \ X_k = x_k) & = \prod_{\ell = 1}^k \Prob(X_\ell = x_\ell),
+\end{align*}
+donde cada $x_\ell \in \textx{im}(X_\ell})$.
+\end{definition}
+
+\subsection{Algebras y su relación con las particiones}
+\begin{definition}[Algebra]
+Se dice que una familia $\mathcal{B} \subseteq \Omega$ es un algebra si se cumplen
+\begin{enumerate}
+	\item $\Omega \in \mathcal{B}$;
+	\item Si $A \in \mathcal{B}$, entonces $\Omega \setminus A \in 		\mathcal{B}$.
+	\item Si $A, B \in \mathcal{B}$, entonces $A \cup B \in \mathcal{B}$.
+\end{enumerate}
+\end{definition}
+\backmatter
+\begin{thebibliography}{99}
+
+\bibitem{billingsley1995}
+Billingsley, P. (1995). 
+\textit{Probability and Measure} (3rd ed.). 
+Wiley.
+
+\bibitem{ross2014}
+Ross, S. M. (2014). 
+\textit{Introduction to Probability Models} (11th ed.). 
+Academic Press.
+
+\bibitem{shreve2004}
+Shreve, S. E. (2004). 
+\textit{Stochastic Calculus for Finance II}. 
+Springer.
+
+\end{thebibliography}
 \end{document}
