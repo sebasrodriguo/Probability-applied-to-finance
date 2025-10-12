@@ -3,6 +3,7 @@
 \usepackage{amsmath}      % Para \numberwithin
 \usepackage{amsthm} 
 \usepackage{hyperref}
+\usepackage{boondox-cal}
 \usepackage{url}
 \theoremstyle{plain}
 \numberwithin{equation}{section} %change this to make globally numbered equations
@@ -29,7 +30,7 @@
 \chapter{Modelos Discretos}
 \section{Preludio de Probabilidad}
 
-Para esta sección y el resto del documento, la terna $(\Omega, \mathcal{A}, \Prob)$ es un espacio de probabilidad.
+Para esta sección y el resto del documento, la terna $(\Omega, \mathcal{A}, \Prob)$ es un espacio de probabilidad. Además, dado que trabajaremos con modelos discretos, asumiremos que $| \ \Omega \ | <\infty$.
 
 \begin{definition}
 Sean $A, E \in \mathcal{A}$, definimos la probabilidad de $A$ bajo la medida $\Prob$ como
@@ -38,4 +39,91 @@ Sean $A, E \in \mathcal{A}$, definimos la probabilidad de $A$ bajo la medida $\P
 \end{align*}
 \end{definition}
 
+\begin{definition}
+Para cada $A \in \mathcal{A}$ definimos la función
+\begin{align*}
+\Prob_A (E) &:= \Prob(E | A),
+\end{align*}
+para cada $E \in \mathcal{A}$.
+\end{definition}
+\begin{proposition}
+$\Prob_A $ es una medida de probabilidad.
+\end{proposition}
+\subsection{Particiones y Probabilidad}
+\begin{defintion}
+Una colección fielmente indizada de subconjuntos de $\Omega$, donde $(B_i)_{i\leq n}$, es una partición de $\Omega$ si
+\begin{enumerate}
+	\item $\bigcup_{i\leq n} B_i \ = \ \Omega$;
+	\item $B_i \cap B_j = \emptyset$ si y sólo si $i \neq j$.
+	\item $B_i \neq \emptyset$ para toda $i\leq n$.
+\end{enumerate}
+\end{definition}
+\begin{definition}
+Sea $\mathcal{P} = (B_1,\ \ldtos,\ B_n)$ y $\mathcal{Q} = (A_1,\ \ldots, \ A_m)$ particiones de $\Omega$; decimos que $\mathcal{Q}$ es refinamiento de $\mathcal{P}$ si para toda $i\leq n$ existen $j_1,\ \ldots, \ j_k \ \leq m$ tales que
+\begin{align*}
+	B_i & = \bigcup_{\ell = 1}^k A_{j_\ell}.
+\end{align*}
+En este caso escribimos $\mathcal{P} \prec \mathcal{Q}$.
+\end{definition}
+\begin{definition}
+Sean $X$ una variable aleatoria\footnote{Agregar cita} y $\mathcal{P}$ una partición de $\Omega$. Decimos que $X$ es medible repecto a $\mathcal{P}$ si para toda $B\in \mathcal{P}$ se cumple que $X$ es constante en $B$.\\
+Además, definimos la partición inducida por $X$ como
+\begin{align*}
+	\mathcal{P}_X & := \left\{X^{-1}[\{x\}] \ : \ x \in \Omega \right\}.
+\end{align*}
+\end{definition}
+\begin{proposition}
+Sean $X$ una variable aleatoria y $\mathcal{P}$ una partición de $\Omega$. Entonces $X$ es medible respecto a $\mathcal{P}$ si y sólo si $\mathcal{P}_X \prec \mathcal{P}$.
+\end{proposition}
+\begin{proposition}
+Sean $X$ y $Y$ variables aleatorias. Si $Y$ es $\mathcal{P}_X$ medible, entonces existe una función $f : \text{im}(X) \longrightarrow \text{im}(Y)$ tal que 
+\begin{align*}
+	f \circ X & = Y.
+\end{align*}
+\end{proposition}
+
+\begin{definition}[Independencia de eventos]\label{def : IndEv}
+	Sea $\{E_1, \ \ldots, \ E_n\} \subseteq \mathcal{A}$ una familia de subconjuntos de $\mathcal{A}$. Decimos que la familia es independiente si para cualesquiera $j_1, \ \ldots , \ j_k \leq n$ se cumple que
+	\begin{align*}
+	\Prob(E_{j_1}, \ \ldots, \ E_{j_k}) = \prod_{\ell=1}^k \Prob(E_\ell).
+	\end{align*}
+\end{definition}
+Ahora procedemos a generalizar la Definición \ref{def : IndEv} a independencia entre familiar de conjuntos.
+\begin{definition}[Independencia de colecciones]\label{def : IndCol}
+Sean $\mathcal{C}_1, \ \ldots , \ \mathcal{C}_k$ familias de subconjuntos de $\Omega$. Decimos que la familia $\left(\mathcal{C}_\ell \right)_{\ell = 1}^k$ es independiente si cualquier familia $\{E_i \ :\ i\leq n \ \text{, y } \ E_i \in \mathcal{C}_i \}$ es independiente (Definición \ref{def : IndEv}).\\
+De manera similar, decimos que las variables aleatorias $X_1, \ \ldots, \ X_k$ son independientes si $\mathcal{P}_{X_1}, \ \ldots, \ \mathcal{P}_{X_k}$ son colecciones independientes. Equivalentemente, si se satisface que
+\begin{align*}
+	\Prob(X_1=x_1, \ \ldots, \ X_k = x_k) & = \prod_{\ell = 1}^k \Prob(X_\ell = x_\ell),
+\end{align*}
+donde cada $x_\ell \in \textx{im}(X_\ell})$.
+\end{definition}
+
+\subsection{Algebras y su relación con las particiones}
+\begin{definition}[Algebra]
+Se dice que una familia $\mathcal{B} \subseteq \Omega$ es un algebra si se cumplen
+\begin{enumerate}
+	\item $\Omega \in \mathcal{B}$;
+	\item Si $A \in \mathcal{B}$, entonces $\Omega \setminus A \in 		\mathcal{B}$.
+	\item Si $A, B \in \mathcal{B}$, entonces $A \cup B \in \mathcal{B}$.
+\end{enumerate}
+\end{definition}
+\backmatter
+\begin{thebibliography}{99}
+
+\bibitem{billingsley1995}
+Billingsley, P. (1995). 
+\textit{Probability and Measure} (3rd ed.). 
+Wiley.
+
+\bibitem{ross2014}
+Ross, S. M. (2014). 
+\textit{Introduction to Probability Models} (11th ed.). 
+Academic Press.
+
+\bibitem{shreve2004}
+Shreve, S. E. (2004). 
+\textit{Stochastic Calculus for Finance II}. 
+Springer.
+
+\end{thebibliography}
 \end{document}
