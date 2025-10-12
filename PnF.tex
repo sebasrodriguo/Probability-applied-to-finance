@@ -3,9 +3,10 @@
 \usepackage{amsmath}      % Para \numberwithin
 \usepackage{amsthm} 
 \usepackage{hyperref}
-%\usepackage{boondox-calo} %modeulo para letra caligráfica
-\usepackage[dutchcal]
 \usepackage{url}
+\usepackage{boondox-cal} %modeulo para letra caligráfica
+%\usepackage{dutchcal}
+%\usepackage{bickham}
 \theoremstyle{plain}
 \numberwithin{equation}{section} %change this to make globally numbered equations
 \newtheorem{thm}{Theorem}[section]%remove [section] to make globally numbered environments
@@ -142,8 +143,8 @@ Para una variable aleatoria $X$ definimos el álgebra inducida por $X$ como
 \begin{proposition}
 Dados $A,B \in \mathcal{A}$ y $X$ variable aleatoria, se tiene que
 \begin{enumerate}
-\item $\E_\Prob [X | A] \ =\ \frac{\E_\Prob[X \ \mathbbm{1}_A]}{\Prob(A)}$
-\item $\E_{\Prob_A}[X |B] \ =\ \E_\Prob[X | A \cap B]$
+\item $\E_\Prob [X | A] \ =\ \frac{\E_\Prob[X \ \mathbb{1}_A]}{\Prob(A)}$;
+\item $\E_{\Prob_A}[X |B] \ =\ \E_\Prob[X | A \cap B]$;
 \end{enumerate}
 \end{proposition}
 \begin{proposition}[Esperanza total]
@@ -164,7 +165,7 @@ $\E[X]$ es la constante que \textit{mejor}\footnote{En error caudrático medio.}
 \begin{definition}[Esperanza dada una partición]
 Dadas $\mathcal{P}$ una partición de $\Omega$ y $X$ una variable aleatoria, definimos la esperanza de $X$ dada la partición $\mathcal{P}$ como
 \begin{center}
-$\E_\Prob [X | \mathcal{P}] \ :=\ \sum_{B\in \mathcal{P}} \E_\Prob [X | B] \ \mathbbm{1}_B$.
+$\E_\Prob [X | \mathcal{P}] \ :=\ \sum_{B\in \mathcal{P}} \E_\Prob [X | B] \ \mathbb{1}_B$.
 \end{center}
 \end{definition}
 \begin{obs}
@@ -182,18 +183,62 @@ Dada una partición $\mathcal{P}$ de $\Omega$. Entonces
 	$\E_\Prob [\E_\Prob [X | \mathcal{P}]] = \E_\Prob[X]$.
 \end{center}
 \end{proposition}
-\begin{proposition}[Caracterización de la $\E_\Prob[X | \mathcal{P}]$]
+\begin{proposition}%[Caracterización de la $\E_\Prob [X \mid \ \mathcal{P} ]$\protect]
 $\E_\Prob[X | \mathcal{P}]$ es la única variable aleatoria $Y$, $\mathcal{P}$ medible que cumple que 
 \begin{align*}
-	\E_\Prob[Y \mathbbm{1}_B] & = \E_\Prob [X \mathbbm{1}_B],
+	\E_\Prob[Y \mathbb{1}_B] & = \E_\Prob [X \mathbb{1}_B],
 \end{align*}
 para cada $B\in \mathcal{P}$.
 \end{proposition}
 \begin{proposition}
 	Sean $X, Y$ variables aleatorias, con $Y$ $\mathcal{P}$ medible, entonces
 	\begin{center}
-	$\E_\Prob[Y \ X | \mathcal{P}] \ =\ Y\ \E_\Prob[X | \mathcal{P}] $.
+	$\E_\Prob[Y X | \mathcal{P}] \ =\ Y \E_\Prob[X | \mathcal{P}] $.
 	\end{center}
+\end{proposition}
+\begin{cor}
+Sea $X$ una variable aleatoria y $\mathcal{P}$ una partición de $\Omega$. Si $X$ es $\mathcal{P}$ medible, entonces
+\begin{center}
+	$\E_\Prob [X | \mathcal{P}] = X$.
+\end{center}
+\end{cor}
+\begin{proposition}
+Sean $\mathcal{P}$ y $\mathcal{Q}$ particiones de $\Omega$ tales que $\mathcal{P} \prec \mathcal{Q}$ y $X$ una variable aleatoria; entonces
+\begin{center}
+$\E_\Prob[\E_\Prob[X | \ \mathcal{P}]\ \mathcal{Q}] \ =\ \E_\Prob[X | \ \mathcal{P}] \ =\ \E_\Prob[\E_\Prob[X | \ \mathcal{Q}]\ \mathcal{P}] $.
+\end{center}
+\end{proposition}
+\begin{proposition}
+Sean $X$ una variable aleatoria y $\mathcal{P}$ una partición de $\Omega$ tales que $\mathcal{P}_X$ es independiente de $\mathcal{P}$; entonces
+\begin{center}
+$\E_\Prob[X| \ \mathcal{P}] \ =\ \E_\Prob[X]$.
+\end{center}
+\end{proposition}
+
+\subsection{Procesos Estocásticos}
+\begin{definition}
+Un proceso estocástico es una colección de variables aleatorias, $(X_t)_{t\in T}$. A el conjunto $T$ se le llama espacio paramaetral y al conjunto $A = \bigcup_{t \in T}\text{im}(X_t)$ se le llama espacio de estados.
+\end{definition}
+\begin{definition}
+Sea $(X_{t_j})_{j\leq T}$ un Proceso Estocástico discreto finito\footnote{explicar que es esto}. Una filtración es una colección de particiones $(\mathcal{P}_{t_j})_{j\leq T}$ tal que
+\begin{enumerate}
+	\item $X_{t_j}$ es $\mathcal{P}_{t_j}$ medible;
+	\item $\mathcal{P}_{t_{j-1}} \prec \mathcal{P}_{t_j}$ para toda $j\leq T$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}
+Un proceso estocástico $(X_{t_j})_{j=1}^T$ es una \textit{Martingala} respecto a la filtración $\mathcal{P}_{t_0} \prec \ \cdots \ \prec \mathcal{P}_{t_T}$ si se cumple que 
+\begin{center}
+	$\E_\Prob [X_{t_{j+1}} | \ \mathcal{P}_{t_j}] \ =\ X_{t_j}$.
+\end{center}
+\end{definition}
+\begin{proposition}
+	Sea $(X_0,\ \ldots , \ X_T)$ una martingala respecto a la filtración $\mathcal{P}_0 \perc \ \cdots \prec \ \mathcal{P}_T$, entonces
+	\begin{center}
+	$\E_\Prob [X_{j + \ell} | \ \mathcal{P}_j] \ =\ X_j$,
+	\end{center}
+	para toda $\ell \leq T-j$.
 \end{proposition}
 \backmatter
 \begin{thebibliography}{99}
