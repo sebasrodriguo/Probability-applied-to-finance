@@ -3,7 +3,8 @@
 \usepackage{amsmath}      % Para \numberwithin
 \usepackage{amsthm} 
 \usepackage{hyperref}
-\usepackage{boondox-cal}
+%\usepackage{boondox-calo} %modeulo para letra caligráfica
+\usepackage[dutchcal]
 \usepackage{url}
 \theoremstyle{plain}
 \numberwithin{equation}{section} %change this to make globally numbered equations
@@ -174,6 +175,25 @@ Sean $a,b\in \mathbb{R}$, $X, Y$ variables aleatorias y $\mathcal{P}$ una partic
 \begin{center}
 $\E_\Prob [aX + bY | \mathcal{P}] = a \E_\Prob [X|\mathcal{P}] + b \E_\Prob [Y | \mathcal{P}]$
 \end{center}
+\end{proposition}
+\begin{proposition}
+Dada una partición $\mathcal{P}$ de $\Omega$. Entonces
+\begin{center}
+	$\E_\Prob [\E_\Prob [X | \mathcal{P}]] = \E_\Prob[X]$.
+\end{center}
+\end{proposition}
+\begin{proposition}[Caracterización de la $\E_\Prob[X | \mathcal{P}]$]
+$\E_\Prob[X | \mathcal{P}]$ es la única variable aleatoria $Y$, $\mathcal{P}$ medible que cumple que 
+\begin{align*}
+	\E_\Prob[Y \mathbbm{1}_B] & = \E_\Prob [X \mathbbm{1}_B],
+\end{align*}
+para cada $B\in \mathcal{P}$.
+\end{proposition}
+\begin{proposition}
+	Sean $X, Y$ variables aleatorias, con $Y$ $\mathcal{P}$ medible, entonces
+	\begin{center}
+	$\E_\Prob[Y \ X | \mathcal{P}] \ =\ Y\ \E_\Prob[X | \mathcal{P}] $.
+	\end{center}
 \end{proposition}
 \backmatter
 \begin{thebibliography}{99}
