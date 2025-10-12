@@ -14,9 +14,16 @@
 \newtheorem{example}[thm]{Ejemplo}
 \newtheorem{definition}[thm]{Definición}
 \newtheorem{proposition}[thm]{Proposición}
-\newtheorem{corollary}[thm]{Corolario}
+\newtheorem{cor}[thm]{Corolario}
+\newtheorem{obs}[thm]{Observación}
 \newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
 
+\renewcommand{\thechapter}{\Roman{chapter}}
+
+% Mantener las secciones y subsecciones en números arábigos
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \begin{document}
 
 \frontmatter
@@ -111,9 +118,63 @@ Además, decimos que $A\in \mathcal{B}$ es un \textit{átomo} si para todo $C\in
 Consideremos por un momento una partición $\mathcal{P}$ de $\Omega$. Definimos el algebra generada por $\mathcal{P}$ como
 \begin{center}
 	$\mathcal{A}(\mathcal{P}) \ := \ \{ \bigcup_{P \in \mathcal{R}} 
-	p : \mathcal{R} \subseteq \mathcal{P} \}.$
-\end{align}
-Luego.
+	P : \mathcal{R} \subseteq \mathcal{P} \}.$
+\end{center}
+De manera similiar, dada una algebra $\mathcal{B}$ de $\Omega$, definimos la partición inducida por $\mathcal{B}$ como
+\begin{center}
+$\mathcal{P}(\mathcal{B}) \ :=\ \{B\in\mathcal{B} : B \text{ es átomo} \}$.
+\end{center}
+Con estas definiciones en mente considere la siguiente definición.
+\begin{definition}
+Para una variable aleatoria $X$ definimos el álgebra inducida por $X$ como 
+\begin{center}
+	$\mathcal{A}_X \ :=\ \{X^{-1}[B] : B \subseteq \text{im}(X) \} = \mathcal{A}(\mathcal{P}_X)$.
+\end{center}
+\end{definition}
+\subsection{Esperanza condicional}
+\begin{definition}
+	Dadas $A\in \mathcal{A}$ y una variable aleatoria $X$, definimos la esperanza\footnote{añadir referencia} de $X$ dado $A$ como
+	\begin{align*}
+	\E[X | A] & := \E_{\Prob_A}[X]
+	\end{align*}
+\end{definition}
+\begin{proposition}
+Dados $A,B \in \mathcal{A}$ y $X$ variable aleatoria, se tiene que
+\begin{enumerate}
+\item $\E_\Prob [X | A] \ =\ \frac{\E_\Prob[X \ \mathbbm{1}_A]}{\Prob(A)}$
+\item $\E_{\Prob_A}[X |B] \ =\ \E_\Prob[X | A \cap B]$
+\end{enumerate}
+\end{proposition}
+\begin{proposition}[Esperanza total]
+Sea $\mathcal{P}$ una partición de $\Omega$; entonces
+\begin{align*}
+\E_\Prob [X] = \sum_{B \in \mathcal{P}} \E_\Prob [X | B] \ \Prob(B).
+\end{align*}
+\end{proposition}
+\begin{cor}
+Dado $A\in\mathcal{A}$ y $\mathcal{P}$ partición de $\Omega$, se tiene que 
+\begin{center}
+$\E_\Prob [X | A] = \sum_{B \in \mathcal{P}} \E_{\Prob}[X | B \cap A]\ \Prob[B | A ]$.
+\end{center}
+\end{cor}
+\begin{obs}
+$\E[X]$ es la constante que \textit{mejor}\footnote{En error caudrático medio.} se aproxima a $X$.
+\end{obs}
+\begin{definition}[Esperanza dada una partición]
+Dadas $\mathcal{P}$ una partición de $\Omega$ y $X$ una variable aleatoria, definimos la esperanza de $X$ dada la partición $\mathcal{P}$ como
+\begin{center}
+$\E_\Prob [X | \mathcal{P}] \ :=\ \sum_{B\in \mathcal{P}} \E_\Prob [X | B] \ \mathbbm{1}_B$.
+\end{center}
+\end{definition}
+\begin{obs}
+$\E_\Prob [X | \mathcal{P}]$ es la variable aleatoria $\mathcal{P}$-medible que mejor se aproxima a $X$ bajo error caudrático medio.
+\end{obs}
+\begin{proposition}
+Sean $a,b\in \mathbb{R}$, $X, Y$ variables aleatorias y $\mathcal{P}$ una particion de $\Omega$. Entonces
+\begin{center}
+$\E_\Prob [aX + bY | \mathcal{P}] = a \E_\Prob [X|\mathcal{P}] + b \E_\Prob [Y | \mathcal{P}]$
+\end{center}
+\end{proposition}
 \backmatter
 \begin{thebibliography}{99}
 \bibitem{billingsley1995} Billingsley, P. (1995). 
